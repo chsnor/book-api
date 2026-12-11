@@ -1,0 +1,16 @@
+meta {
+  name: Filter Bookings (Room & Date)
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:3000/v1/bookings?room=R301&date=2026-12-08
+  body: none
+  auth: none
+}
+
+params:query {
+  room: R301
+  date: 2026-12-08
+}

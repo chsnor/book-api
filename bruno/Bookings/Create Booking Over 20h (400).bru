@@ -1,0 +1,21 @@
+meta {
+  name: Create Booking Over 20h (400)
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3000/v1/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R302",
+    "bookedBy": "Test User",
+    "date": "2026-12-12",
+    "startHour": 18,
+    "hours": 3
+  }
+}

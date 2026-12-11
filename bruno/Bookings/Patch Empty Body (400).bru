@@ -1,0 +1,15 @@
+meta {
+  name: Patch Empty Body (400)
+  type: http
+  seq: 14
+}
+
+patch {
+  url: http://localhost:3000/v1/bookings/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {}
+}

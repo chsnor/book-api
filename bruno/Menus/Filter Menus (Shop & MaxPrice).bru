@@ -1,0 +1,16 @@
+meta {
+  name: Filter Menus (Shop & MaxPrice)
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:3000/v1/menus?shop=ครัวป้าแจ๋ว&maxPrice=50
+  body: none
+  auth: none
+}
+
+params:query {
+  shop: ครัวป้าแจ๋ว
+  maxPrice: 50
+}

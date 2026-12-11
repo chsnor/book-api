@@ -1,0 +1,21 @@
+meta {
+  name: Create Menu Drink Spicy (400)
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3000/v1/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "ชาไทยเผ็ด",
+    "shop": "ชงดีคาเฟ่",
+    "category": "drink",
+    "price": 35,
+    "spicyLevel": 3
+  }
+}

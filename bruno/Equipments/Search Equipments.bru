@@ -1,0 +1,15 @@
+meta {
+  name: Search Equipments
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:3000/v1/equipments/search?q=Pro
+  body: none
+  auth: none
+}
+
+params:query {
+  q: Pro
+}

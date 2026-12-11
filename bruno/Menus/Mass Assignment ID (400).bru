@@ -1,0 +1,22 @@
+meta {
+  name: Mass Assignment ID (400)
+  type: http
+  seq: 13
+}
+
+post {
+  url: http://localhost:3000/v1/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": 999,
+    "name": "ข้าวผัด",
+    "shop": "ครัวป้าแจ๋ว",
+    "category": "rice",
+    "price": 50,
+    "spicyLevel": 1
+  }
+}

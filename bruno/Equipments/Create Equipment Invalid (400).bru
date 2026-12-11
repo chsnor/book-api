@@ -1,0 +1,21 @@
+meta {
+  name: Create Equipment Invalid (400)
+  type: http
+  seq: 11
+}
+
+post {
+  url: http://localhost:3000/v1/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Invalid Item",
+    "type": "sensor",
+    "status": "available",
+    "pricePerDay": 9000,
+    "year": 2024
+  }
+}

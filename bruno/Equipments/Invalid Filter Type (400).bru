@@ -1,0 +1,15 @@
+meta {
+  name: Invalid Filter Type (400)
+  type: http
+  seq: 9
+}
+
+get {
+  url: http://localhost:3000/v1/equipments?type=drone
+  body: none
+  auth: none
+}
+
+params:query {
+  type: drone
+}

@@ -1,0 +1,18 @@
+meta {
+  name: Get All Bookings
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:3000/v1/bookings?room=R301&date=2026-12-08&page=1&limit=10
+  body: none
+  auth: none
+}
+
+params:query {
+  room: R301
+  date: 2026-12-08
+  page: 1
+  limit: 10
+}

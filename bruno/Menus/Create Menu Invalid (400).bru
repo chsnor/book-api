@@ -1,0 +1,21 @@
+meta {
+  name: Create Menu Invalid (400)
+  type: http
+  seq: 10
+}
+
+post {
+  url: http://localhost:3000/v1/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "สเต๊กเนื้อ",
+    "shop": "ครัวป้าแจ๋ว",
+    "category": "steak",
+    "price": 5,
+    "spicyLevel": 1
+  }
+}

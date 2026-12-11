@@ -1,0 +1,15 @@
+meta {
+  name: Invalid Filter Status (400)
+  type: http
+  seq: 10
+}
+
+get {
+  url: http://localhost:3000/v1/equipments?status=broken
+  body: none
+  auth: none
+}
+
+params:query {
+  status: broken
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Create Menu
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3000/v1/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "  ผัดไทยกุ้งสด  ",
+    "shop": "  เจ๊หมวยก๋วยเตี๋ยว  ",
+    "category": "noodle",
+    "price": 75,
+    "spicyLevel": 2
+  }
+}

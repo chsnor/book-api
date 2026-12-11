@@ -1,0 +1,22 @@
+meta {
+  name: Mass Assignment ID (400)
+  type: http
+  seq: 13
+}
+
+post {
+  url: http://localhost:3000/v1/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": 999,
+    "room": "R402",
+    "bookedBy": "Hack User",
+    "date": "2026-12-12",
+    "startHour": 9,
+    "hours": 2
+  }
+}

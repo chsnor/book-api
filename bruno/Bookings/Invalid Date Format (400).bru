@@ -1,0 +1,15 @@
+meta {
+  name: Invalid Date Format (400)
+  type: http
+  seq: 9
+}
+
+get {
+  url: http://localhost:3000/v1/bookings?date=08-12-2026
+  body: none
+  auth: none
+}
+
+params:query {
+  date: 08-12-2026
+}

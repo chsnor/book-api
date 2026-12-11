@@ -1,0 +1,22 @@
+meta {
+  name: Mass Assignment ID (400)
+  type: http
+  seq: 13
+}
+
+post {
+  url: http://localhost:3000/v1/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": 999,
+    "name": "Hack Item",
+    "type": "sensor",
+    "status": "available",
+    "pricePerDay": 50,
+    "year": 2567
+  }
+}

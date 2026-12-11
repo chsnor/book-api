@@ -1,0 +1,18 @@
+meta {
+  name: Update Equipment
+  type: http
+  seq: 5
+}
+
+patch {
+  url: http://localhost:3000/v1/equipments/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "borrowed",
+    "pricePerDay": 60
+  }
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Create Equipment
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3000/v1/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Camera Sony A7IV",
+    "type": "camera",
+    "status": "available",
+    "pricePerDay": 250,
+    "year": 2568
+  }
+}

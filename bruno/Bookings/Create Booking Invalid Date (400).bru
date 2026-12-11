@@ -1,0 +1,21 @@
+meta {
+  name: Create Booking Invalid Date (400)
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3000/v1/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R301",
+    "bookedBy": "Test User",
+    "date": "2026-02-31",
+    "startHour": 10,
+    "hours": 2
+  }
+}

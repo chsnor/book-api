@@ -1,0 +1,15 @@
+meta {
+  name: Search Bookings
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:3000/v1/bookings/search?q=somchai
+  body: none
+  auth: none
+}
+
+params:query {
+  q: somchai
+}

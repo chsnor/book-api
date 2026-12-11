@@ -1,0 +1,21 @@
+meta {
+  name: Create Booking
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/v1/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R301",
+    "bookedBy": "  Mali CS  ",
+    "date": "2026-12-12",
+    "startHour": 17,
+    "hours": 3
+  }
+}
