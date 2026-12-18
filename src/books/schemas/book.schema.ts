@@ -23,14 +23,28 @@ export const CreateBookSchema = z.object({
     .int('ราคาต้องเป็นจำนวนเต็ม')
     .min(0, 'ราคาต้องไม่ติดลบ')
     .max(10000),
-  year: z
+  year: z.number().int().min(2500, 'ปี พ.ศ. ต้องตั้งแต่ 2500 ขึ้นไป').max(2600),
+  isbn: z
+    .string()
+    .trim()
+    .min(1, 'isbn ต้องไม่เป็นข้อความว่าง')
+    .max(17, 'isbn ต้องยาวไม่เกิน 17 อักขระ')
+    .optional(),
+  stock: z
     .number()
-    .int()
-    .min(2500, 'ปี พ.ศ. ต้องตั้งแต่ 2500 ขึ้นไป')
-    .max(2600),
+    .int('stock ต้องเป็นจำนวนเต็ม')
+    .min(0, 'stock ต้องไม่ติดลบ')
+    .max(2_147_483_647, 'stock เกินค่าสูงสุดของชนิด INT')
+    .optional(),
 });
 
 export type CreateBookDto = z.infer<typeof CreateBookSchema>;
+
+export const SearchBooksSchema = z.object({
+  q: z.string().trim().min(1, 'ต้องระบุคำค้นหา'),
+});
+
+export type SearchBooksDto = z.infer<typeof SearchBooksSchema>;
 
 export const UpdateBookSchema = CreateBookSchema.partial().refine(
   (data) => Object.keys(data).length > 0,
@@ -55,3 +69,17 @@ export const QueryBooksSchema = z.object({
 });
 
 export type QueryBooksDto = z.infer<typeof QueryBooksSchema>;
+export const BookIdSchema = z.object({
+  id: z
+    .string()
+    .regex(/^-?\d+$/, 'id ต้องเป็นจำนวนเต็ม')
+    .transform(Number)
+    .pipe(
+      z
+        .number()
+        .int()
+        .min(-2_147_483_648, 'id อยู่นอกช่วงของชนิด INT')
+        .max(2_147_483_647, 'id อยู่นอกช่วงของชนิด INT'),
+    ),
+});
+export type BookIdDto = z.infer<typeof BookIdSchema>;

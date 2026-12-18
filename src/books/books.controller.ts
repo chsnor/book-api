@@ -1,66 +1,56 @@
 import {
-  BadRequestException,
-  Body,
-  Controller,
-  Delete,
-  Get,
-  HttpCode,
-  Param,
-  ParseIntPipe,
-  Patch,
-  Post,
-  Query,
+  Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query,
 } from '@nestjs/common';
+import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe.js';
 import { BooksService } from './books.service.js';
 import {
-  type CreateBookDto,
-  CreateBookSchema,
-  type QueryBooksDto,
-  QueryBooksSchema,
-  type UpdateBookDto,
-  UpdateBookSchema,
+  BookIdSchema, CreateBookSchema, QueryBooksSchema,
+  SearchBooksSchema, UpdateBookSchema,
+  type BookIdDto, type CreateBookDto, type QueryBooksDto,
+  type SearchBooksDto, type UpdateBookDto,
 } from './schemas/book.schema.js';
-
-const MAX_LIMIT = 50;
-
+ 
 @Controller({ path: 'books', version: '1' })
 export class BooksController {
   constructor(private readonly booksService: BooksService) {}
+ 
 
   @Get()
-  findAll(@Query({ schema: QueryBooksSchema }) query: QueryBooksDto) {
-    return this.booksService.findAll(query.category, query.page, query.limit);
+  findAll(
+    @Query(new ZodValidationPipe(QueryBooksSchema)) query: QueryBooksDto,
+  ) {
+    return this.booksService.findAll(query);
   }
 
   @Get('search')
-  search(@Query('q') q?: string) {
-    if (!q || q.trim() === '') {
-      throw new BadRequestException('ต้องระบุคำค้น q ใน Query String');
-    }
-    return { data: this.booksService.search(q) };
+  async search(
+    @Query(new ZodValidationPipe(SearchBooksSchema)) { q }: SearchBooksDto,
+  ) {
+    return { data: await this.booksService.search(q) };
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
+  findOne(@Param(new ZodValidationPipe(BookIdSchema)) { id }: BookIdDto) {
     return this.booksService.findOne(id);
   }
-
   @Post()
-  create(@Body({ schema: CreateBookSchema }) dto: CreateBookDto) {
+  create(@Body(new ZodValidationPipe(CreateBookSchema)) dto: CreateBookDto) {
     return this.booksService.create(dto);
   }
 
   @Patch(':id')
   update(
-    @Param('id', ParseIntPipe) id: number,
-    @Body({ schema: UpdateBookSchema }) dto: UpdateBookDto,
+    @Param(new ZodValidationPipe(BookIdSchema)) { id }: BookIdDto,
+    @Body(new ZodValidationPipe(UpdateBookSchema)) dto: UpdateBookDto,
   ) {
     return this.booksService.update(id, dto);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', ParseIntPipe) id: number): void {
-    this.booksService.remove(id);
+  async remove(
+    @Param(new ZodValidationPipe(BookIdSchema)) { id }: BookIdDto,
+  ): Promise<void> {
+    await this.booksService.remove(id);
   }
 }
