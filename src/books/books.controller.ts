@@ -1,19 +1,32 @@
 import {
-  Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  Patch,
+  Post,
+  Query,
 } from '@nestjs/common';
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe.js';
 import { BooksService } from './books.service.js';
 import {
-  BookIdSchema, CreateBookSchema, QueryBooksSchema,
-  SearchBooksSchema, UpdateBookSchema,
-  type BookIdDto, type CreateBookDto, type QueryBooksDto,
-  type SearchBooksDto, type UpdateBookDto,
+  BookIdSchema,
+  CreateBookSchema,
+  QueryBooksSchema,
+  SearchBooksSchema,
+  UpdateBookSchema,
+  type BookIdDto,
+  type CreateBookDto,
+  type QueryBooksDto,
+  type SearchBooksDto,
+  type UpdateBookDto,
 } from './schemas/book.schema.js';
- 
+
 @Controller({ path: 'books', version: '1' })
 export class BooksController {
   constructor(private readonly booksService: BooksService) {}
- 
 
   @Get()
   findAll(
