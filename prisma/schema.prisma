@@ -27,8 +27,8 @@ model Book {
 }
 
 model Region {
-  id        Int        @id @default(autoincrement())
-  name      String     @unique @db.VarChar(50)
+  id   Int    @id @default(autoincrement())
+  name String @unique @db.VarChar(50)
 
   provinces Province[]
 
@@ -36,9 +36,9 @@ model Region {
 }
 
 model Province {
-  id        Int        @id @default(autoincrement())
-  name      String     @unique @db.VarChar(100)
-  regionId  Int
+  id       Int    @id @default(autoincrement())
+  name     String @unique @db.VarChar(100)
+  regionId Int
 
   region    Region     @relation(fields: [regionId], references: [id])
   districts District[]
@@ -47,9 +47,9 @@ model Province {
 }
 
 model District {
-  id          Int          @id @default(autoincrement())
-  name        String       @db.VarChar(100)
-  provinceId  Int
+  id         Int    @id @default(autoincrement())
+  name       String @db.VarChar(100)
+  provinceId Int
 
   province    Province     @relation(fields: [provinceId], references: [id])
   restaurants Restaurant[]
@@ -58,25 +58,25 @@ model District {
 }
 
 model Restaurant {
-  id             Int                  @id @default(autoincrement())
-  tatPlaceId     String               @unique @db.VarChar(24)
-  nameTh         String               @db.VarChar(150)
-  nameEn         String?              @db.VarChar(150)
-  address        String?              @db.VarChar(255)
-  postcode       String?              @db.Char(5)
-  latitude       Decimal?             @db.Decimal(9, 6)
-  longitude      Decimal?             @db.Decimal(9, 6)
-  phone          String?              @db.VarChar(150)
-  email          String?              @db.VarChar(200)
-  website        String?              @db.VarChar(255)
-  facebook       String?              @db.VarChar(255)
-  highlight      String?              @db.VarChar(255)
-  recommendFood  String?              @db.Text
-  openingNote    String?              @db.Text
-  acceptsCredit  Boolean              @default(false)
-  acceptsCash    Boolean              @default(false)
-  districtId     Int
-  createdAt      DateTime             @default(now()) @db.DateTime(3)
+  id            Int      @id @default(autoincrement())
+  tatPlaceId    String   @unique @db.VarChar(24)
+  nameTh        String   @db.VarChar(150)
+  nameEn        String?  @db.VarChar(150)
+  address       String?  @db.VarChar(255)
+  postcode      String?  @db.Char(5)
+  latitude      Decimal? @db.Decimal(9, 6)
+  longitude     Decimal? @db.Decimal(9, 6)
+  phone         String?  @db.VarChar(150)
+  email         String?  @db.VarChar(200)
+  website       String?  @db.VarChar(255)
+  facebook      String?  @db.VarChar(255)
+  highlight     String?  @db.VarChar(255)
+  recommendFood String?  @db.Text
+  openingNote   String?  @db.Text
+  acceptsCredit Boolean  @default(false)
+  acceptsCash   Boolean  @default(false)
+  districtId    Int
+  createdAt     DateTime @default(now()) @db.DateTime(3)
 
   district       District             @relation(fields: [districtId], references: [id])
   foodTypes      RestaurantFoodType[]
@@ -86,8 +86,8 @@ model Restaurant {
 }
 
 model FoodType {
-  id          Int                  @id @default(autoincrement())
-  name        String               @unique @db.VarChar(60)
+  id   Int    @id @default(autoincrement())
+  name String @unique @db.VarChar(60)
 
   restaurants RestaurantFoodType[]
 
@@ -98,20 +98,33 @@ model RestaurantFoodType {
   restaurantId Int
   foodTypeId   Int
 
-  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
-  foodType     FoodType   @relation(fields: [foodTypeId], references: [id])
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+  foodType   FoodType   @relation(fields: [foodTypeId], references: [id])
 
   @@id([restaurantId, foodTypeId])
   @@map("restaurant_food_types")
 }
 
 model MichelinAward {
-  id           Int        @id @default(autoincrement())
+  id           Int     @id @default(autoincrement())
   restaurantId Int
-  year         Int        @db.SmallInt
-  level        String?    @db.VarChar(20)
+  year         Int     @db.SmallInt
+  level        String? @db.VarChar(20)
 
-  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
 
   @@map("michelin_awards")
+}
+
+model Menu {
+  id         Int      @id @default(autoincrement())
+  name       String   @db.VarChar(120)
+  shop       String   @db.VarChar(100)
+  category   String   @db.VarChar(30)
+  price      Decimal  @db.Decimal(10, 2)
+  spicyLevel Int
+  sku        String?  @unique @db.VarChar(20)
+  createdAt  DateTime @default(now())
+
+  @@map("menus")
 }

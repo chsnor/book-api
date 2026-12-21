@@ -8,6 +8,7 @@ export const menuBaseSchema = z.object({
   category: z.enum(MENU_CATEGORIES),
   price: z.number().int().min(10).max(500),
   spicyLevel: z.number().int().min(0).max(5),
+  sku: z.string().trim().min(1).max(20).optional(),
 });
 
 export const createMenuSchema = menuBaseSchema

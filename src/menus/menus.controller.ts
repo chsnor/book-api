@@ -29,9 +29,7 @@ export class MenusController {
   constructor(private readonly menusService: MenusService) {}
 
   @Get()
-  findAll(
-    @Query(new ZodValidationPipe(menuQuerySchema)) query: MenuQueryDto,
-  ) {
+  findAll(@Query(new ZodValidationPipe(menuQuerySchema)) query: MenuQueryDto) {
     return this.menusService.findAll(
       query.shop,
       query.category,
@@ -42,10 +40,10 @@ export class MenusController {
   }
 
   @Get('search')
-  search(
+  async search(
     @Query(new ZodValidationPipe(searchQuerySchema)) query: { q: string },
   ) {
-    return { data: this.menusService.search(query.q) };
+    return { data: await this.menusService.search(query.q) };
   }
 
   @Get(':id')
@@ -68,7 +66,7 @@ export class MenusController {
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', ParseIntPipe) id: number): void {
-    this.menusService.remove(id);
+  async remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    await this.menusService.remove(id);
   }
 }
