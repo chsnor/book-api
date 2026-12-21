@@ -9,6 +9,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.useGlobalPipes(new StandardSchemaValidationPipe());
   app.enableVersioning({ type: VersioningType.URI });
+  app.enableShutdownHooks();
   await app.listen(3000);
 }
 bootstrap();
